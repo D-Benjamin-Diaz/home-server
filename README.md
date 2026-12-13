@@ -24,7 +24,7 @@ Más detalle en [docs/inventario.md](docs/inventario.md).
 | Servicio | Carpeta | Imagen | Puertos | Uso |
 | --- | --- | --- | --- | --- |
 | Pi-hole | [services/pihole](services/pihole) | `pihole/pihole:2026.11.0` | 53 tcp/udp, panel en 8080 | DNS con bloqueo de anuncios para toda la tailnet |
-| Jellyfin | [services/jellyfin](services/jellyfin) | `jellyfin/jellyfin:12.4` | 8096, solo por Tailscale | Películas y series con reproducción directa |
+| Jellyfin | [services/jellyfin](services/jellyfin) | `jellyfin/jellyfin:12.4` | 8096, por LAN y Tailscale | Películas y series con reproducción directa |
 
 El puerto 80 queda libre a propósito para un reverse proxy futuro.
 

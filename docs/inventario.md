@@ -55,7 +55,7 @@ Todo el disco está en LVM, con un volume group `ubuntu-vg` de 2.73 TB.
 | Servicio | Imagen | Puertos en el host | Datos | Estado |
 | --- | --- | --- | --- | --- |
 | Pi-hole | `pihole/pihole:2026.11.0` | 53/tcp, 53/udp, 8080 → 80 (panel web) | `services/pihole/data/etc-pihole` | Activo. Probado: bloquea `doubleclick.net` y resuelve `google.com` |
-| Jellyfin | `jellyfin/jellyfin:12.4` | 8096, solo en la IP de Tailscale | `services/jellyfin/data/` (config y caché); multimedia en `/srv/data/media` (solo lectura) | En despliegue (fase 3) |
+| Jellyfin | `jellyfin/jellyfin:12.4` | 8096, en todas las interfaces (LAN y Tailscale) | `services/jellyfin/data/` (config y caché); multimedia en `/srv/data/media` (solo lectura) | En despliegue (fase 3) |
 
 ## Accesos
 
@@ -64,7 +64,7 @@ Todo el disco está en LVM, con un volume group `ubuntu-vg` de 2.73 TB.
 | SSH | LAN de la casa |
 | Tailscale (SSH y servicios) | Cualquier lugar, desde equipos de la tailnet |
 | Panel de Pi-hole | Puerto 8080 por LAN o Tailscale |
-| Jellyfin | Puerto 8096, solo por Tailscale |
+| Jellyfin | Puerto 8096 por LAN o Tailscale |
 
 ## Repositorios
 

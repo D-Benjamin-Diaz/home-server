@@ -66,17 +66,17 @@ Decisiones de diseño del servidor, con su contexto y su porqué. Las nuevas van
 **Decisión:** Benjamin despliega cada cambio a mano en el servidor. Claude propone los comandos pero no ejecuta nada sin permiso.
 **Por qué:** el objetivo es aprender. La automatización (CI/CD, GitOps) puede llegar en una fase posterior.
 
-## 12. Jellyfin publicado solo en la IP de Tailscale
+## 12. Jellyfin visible por LAN y Tailscale
 
 **Contexto:** Docker se salta `ufw` en los puertos que publica, y en la casa viven roommates.
 **Opciones consideradas:**
-- Publicar en `0.0.0.0` (LAN + Tailscale) y confiar en el login de Jellyfin.
-- Publicar en `0.0.0.0` y filtrar con reglas en la cadena `DOCKER-USER`.
 - Publicar solo en la IP de Tailscale del servidor.
+- Publicar en todas las interfaces (LAN + Tailscale).
 
-**Decisión:** el puerto 8096 se publica solo en la IP de Tailscale, definida en `JELLYFIN_BIND_IP` dentro del `.env`.
-**Por qué:** es la opción más simple que no depende de `ufw`: desde la LAN el puerto ni siquiera existe, y por Tailscale cada equipo ya está autenticado. Sigue el mismo criterio que Pi-hole (servicios propios por la tailnet).
-**Costo:** un televisor o equipo sin cliente de Tailscale no puede ver Jellyfin. Si hace falta, se revisa con reglas en `DOCKER-USER`.
+**Decisión:** el puerto 8096 se publica en todas las interfaces, sin `.env`.
+**Por qué:** así se puede ver desde equipos de la casa que no tienen cliente de Tailscale, como un televisor. El servidor está detrás del NAT del router y no hay ningún puerto abierto al internet, así que el puerto solo es visible en la LAN y la tailnet.
+**Costo:** cualquiera en la LAN ve la pantalla de login de Jellyfin. Cada cuenta necesita contraseña.
+**Pendiente:** si hace falta limitar qué equipos de la LAN llegan al puerto, filtrar con reglas en la cadena `DOCKER-USER`.
 
 ## 13. Multimedia montada de solo lectura
 
