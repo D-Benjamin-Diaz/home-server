@@ -65,3 +65,20 @@ Decisiones de diseño del servidor, con su contexto y su porqué. Las nuevas van
 
 **Decisión:** Benjamin despliega cada cambio a mano en el servidor. Claude propone los comandos pero no ejecuta nada sin permiso.
 **Por qué:** el objetivo es aprender. La automatización (CI/CD, GitOps) puede llegar en una fase posterior.
+
+## 12. Jellyfin publicado solo en la IP de Tailscale
+
+**Contexto:** Docker se salta `ufw` en los puertos que publica, y en la casa viven roommates.
+**Opciones consideradas:**
+- Publicar en `0.0.0.0` (LAN + Tailscale) y confiar en el login de Jellyfin.
+- Publicar en `0.0.0.0` y filtrar con reglas en la cadena `DOCKER-USER`.
+- Publicar solo en la IP de Tailscale del servidor.
+
+**Decisión:** el puerto 8096 se publica solo en la IP de Tailscale, definida en `JELLYFIN_BIND_IP` dentro del `.env`.
+**Por qué:** es la opción más simple que no depende de `ufw`: desde la LAN el puerto ni siquiera existe, y por Tailscale cada equipo ya está autenticado. Sigue el mismo criterio que Pi-hole (servicios propios por la tailnet).
+**Costo:** un televisor o equipo sin cliente de Tailscale no puede ver Jellyfin. Si hace falta, se revisa con reglas en `DOCKER-USER`.
+
+## 13. Multimedia montada de solo lectura
+
+**Decisión:** `/srv/data/media` se monta en Jellyfin con `:ro`, y los metadatos e imágenes se guardan en su carpeta de configuración.
+**Por qué:** Jellyfin solo necesita leer los archivos. Así un error de configuración o un bug no puede borrar ni modificar la biblioteca, que todavía no tiene backup.

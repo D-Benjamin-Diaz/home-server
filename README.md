@@ -24,6 +24,7 @@ Más detalle en [docs/inventario.md](docs/inventario.md).
 | Servicio | Carpeta | Imagen | Puertos | Uso |
 | --- | --- | --- | --- | --- |
 | Pi-hole | [services/pihole](services/pihole) | `pihole/pihole:2026.11.0` | 53 tcp/udp, panel en 8080 | DNS con bloqueo de anuncios para toda la tailnet |
+| Jellyfin | [services/jellyfin](services/jellyfin) | `jellyfin/jellyfin:12.4` | 8096, solo por Tailscale | Películas y series con reproducción directa |
 
 El puerto 80 queda libre a propósito para un reverse proxy futuro.
 
@@ -69,7 +70,7 @@ Para actualizar un servicio se cambia la versión fijada de la imagen en su `com
 - [x] **Fase 0, limpieza:** se borraron proyectos, repos y configuración vieja.
 - [x] **Fase 1, base:** repos público y privado, secretos con SOPS + age, IP fija, firewall, disco de datos.
 - [x] **Fase 2, Pi-hole:** DNS con bloqueo de anuncios para la tailnet (adelantada).
-- [ ] **Fase 3, multimedia:** Jellyfin y luego el stack *arr.
+- [ ] **Fase 3, multimedia:** Jellyfin (en curso) y luego el stack *arr.
 - [ ] **Fase 4, nube familiar:** Nextcloud y backups (hoy no hay ningún backup).
 - [ ] **Fase 5, acceso externo:** dominio propio y acceso para la familia fuera de casa.
 - [ ] **Fase 6, sandbox:** mini nube propia con bases de datos, APIs y funciones.

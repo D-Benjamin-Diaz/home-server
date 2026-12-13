@@ -27,6 +27,7 @@ Todo el disco está en LVM, con un volume group `ubuntu-vg` de 2.73 TB.
 | `data-lv` | 2.4 TB | ext4 (etiqueta `data`) | `/srv/data` | Datos grandes: multimedia, archivos de la familia |
 
 - `/srv/data` se monta al arrancar desde `/etc/fstab` y su dueño es `benji`.
+- Multimedia en `/srv/data/media/peliculas` y `/srv/data/media/series`.
 - Quedan unos 230 GB libres en el VG como reserva para crecer cualquiera de los dos volúmenes con `lvextend`.
 - **No hay backups todavía.** Se resuelve en la fase 4.
 
@@ -54,6 +55,7 @@ Todo el disco está en LVM, con un volume group `ubuntu-vg` de 2.73 TB.
 | Servicio | Imagen | Puertos en el host | Datos | Estado |
 | --- | --- | --- | --- | --- |
 | Pi-hole | `pihole/pihole:2026.11.0` | 53/tcp, 53/udp, 8080 → 80 (panel web) | `services/pihole/data/etc-pihole` | Activo. Probado: bloquea `doubleclick.net` y resuelve `google.com` |
+| Jellyfin | `jellyfin/jellyfin:12.4` | 8096, solo en la IP de Tailscale | `services/jellyfin/data/` (config y caché); multimedia en `/srv/data/media` (solo lectura) | En despliegue (fase 3) |
 
 ## Accesos
 
@@ -62,6 +64,7 @@ Todo el disco está en LVM, con un volume group `ubuntu-vg` de 2.73 TB.
 | SSH | LAN de la casa |
 | Tailscale (SSH y servicios) | Cualquier lugar, desde equipos de la tailnet |
 | Panel de Pi-hole | Puerto 8080 por LAN o Tailscale |
+| Jellyfin | Puerto 8096, solo por Tailscale |
 
 ## Repositorios
 

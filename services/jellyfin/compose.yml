@@ -1,0 +1,18 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    restart: unless-stopped
+    # Corre como benji (UID:GID 1000:1000), dueño de /srv/data.
+    user: "1000:1000"
+    ports:
+      # Solo en la IP de Tailscale: Docker se salta ufw, así que no se publica en 0.0.0.0.
+      - "${JELLYFIN_BIND_IP:?definir JELLYFIN_BIND_IP en .env}:8096:8096/tcp"
+    environment:
+      TZ: America/New_York
+    volumes:
+      - ./data/config:/config
+      - ./data/cache:/cache
+      # Multimedia de solo lectura: Jellyfin la lee pero no la puede borrar ni modificar.
+      - /srv/data/media:/media:ro
+    # Sin `devices:` a propósito: no hay aceleración por hardware, todo es reproducción directa.

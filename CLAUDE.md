@@ -45,6 +45,7 @@ La llave de age está en `~/.config/sops/age/keys.txt`. Nunca leerla, copiarla n
 
 - Fase 0 (limpieza), fase 1 (base) y fase 2 (Pi-hole) terminadas.
 - Pi-hole `2026.11.0` activo en `services/pihole`, DNS global de la tailnet. Panel en 8080; el 80 queda libre para un reverse proxy.
+- Jellyfin `12.4` en `services/jellyfin`, en despliegue. Puerto 8096 solo en la IP de Tailscale; multimedia en `/srv/data/media` de solo lectura.
 - No hay backups todavía.
 
 ## Próxima fase
