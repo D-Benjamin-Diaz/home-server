@@ -13,6 +13,7 @@ Contexto para Claude Code cuando trabaja en este repo, sobre todo en el propio s
 - Pedir confirmación antes de borrar datos o de cambiar red, firewall o router.
 - Fijar versiones de imágenes Docker. Nunca `:latest`.
 - Hardware limitado: preferir servicios livianos. Jellyfin debe reproducir directo, sin transcodificar, con películas en 1080p.
+- Si un contenedor corre con `user:`, crear sus carpetas de datos antes del primer `docker compose up`; si no, Docker las crea como root y el servicio no puede escribir.
 
 ## Estructura
 
@@ -43,16 +44,19 @@ La llave de age está en `~/.config/sops/age/keys.txt`. Nunca leerla, copiarla n
 
 ## Estado actual
 
-- Fase 0 (limpieza), fase 1 (base) y fase 2 (Pi-hole) terminadas.
+- Fase 0 (limpieza), fase 1 (base) y fase 2 (Pi-hole) terminadas. Fase 3 en curso: Jellyfin listo, falta el stack *arr.
 - Pi-hole `2026.11.0` activo en `services/pihole`, DNS global de la tailnet. Panel en 8080; el 80 queda libre para un reverse proxy.
+- Jellyfin `12.4` activo en `services/jellyfin`. Puerto 8096 por LAN y Tailscale (Docker se salta `ufw` ahí). Corre como `1000:1000`. Multimedia en `/srv/data/media/{peliculas,series}`, montada de solo lectura en `/media`.
+- Jellyfin depende de `data/config/config/network.xml` (fuera del repo) para reconocer la LAN y Tailscale como redes locales. El contenido está en `docs/decisiones.md`, decisión 15.
+- Jellyfin sin transcodificación de video: solo audio y remux. Estándar de archivos: 1080p H.264 8 bits, audio AAC/AC3, subtítulos SRT.
 - No hay backups todavía.
 
 ## Próxima fase
 
-Fase 3: Jellyfin y luego el stack *arr.
+Fase 3, segunda parte: stack *arr (Prowlarr, cliente de descargas, Radarr, Sonarr, Bazarr).
 
-- Multimedia en `/srv/data` (por ejemplo `/srv/data/media`), montado en los contenedores.
-- Sin transcodificación: no configurar aceleración por hardware; ajustar clientes para reproducción directa.
-- Definir cómo exponer los puertos sin saltarse el firewall (publicar en la IP de Tailscale o reglas en `DOCKER-USER`).
+- Descargas y biblioteca en el mismo volumen (`/srv/data`), con una carpeta común montada igual en todos los contenedores, para usar hardlinks.
+- Perfiles de calidad alineados con la reproducción directa: 1080p, H.264, sin HEVC, HDR ni 4K.
+- Activar la autenticación en cada panel web: vienen sin contraseña y Docker se salta `ufw`.
 
-Después: fase 4 Nextcloud familiar + backups, fase 5 dominio propio y acceso para familia, fase 6 sandbox tipo mini nube. Ver el roadmap en `README.md`.
+Después: fase 4 Nextcloud familiar + backups, fase 5 dominio propio, HTTPS y acceso para la familia, fase 6 sandbox tipo mini nube. Ver el roadmap en `README.md`.

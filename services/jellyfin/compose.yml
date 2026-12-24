@@ -1,0 +1,14 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.4
+    container_name: jellyfin
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "8096:8096/tcp"
+    environment:
+      TZ: America/New_York
+    volumes:
+      - ./data/config:/config
+      - ./data/cache:/cache
+      - /srv/data/media:/media:ro
